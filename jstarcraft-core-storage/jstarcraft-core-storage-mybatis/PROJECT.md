@@ -1,6 +1,6 @@
 # jstarcraft-core-storage-mybatis（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
@@ -10,7 +10,7 @@
 
 主代码两个包（契约详见 [MODULE.md](src/main/java/com/jstarcraft/core/storage/mybatis/MODULE.md)）：
 
-- `com.jstarcraft.core.storage.mybatis`：`MyBatisAccessor` / `MyBatisMetadata`，契约实现与元信息。包根有设计笔记 `mybatis.txt`（MyBatis 与 MyBatis-Plus 参考链接）。
+- `com.jstarcraft.core.storage.mybatis`：`MyBatisAccessor` / `MyBatisMetadata`，契约实现与元信息。顶层包里有设计笔记 `mybatis.txt`（MyBatis 与 MyBatis-Plus 参考链接）。
 - `com.jstarcraft.core.storage.mybatis.schema`：`MyBatisAccessorFactory` / `MyBatisXmlParser` / `MyBatisXmlHandler`，Spring XML 命名空间装配。
 
 `src/main/resources` 提供 `mybatis.xsd` 与 `META-INF/spring.handlers`、`spring.schemas`。

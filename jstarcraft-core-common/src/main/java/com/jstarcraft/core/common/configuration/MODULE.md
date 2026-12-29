@@ -1,6 +1,6 @@
 # com.jstarcraft.core.common.configuration 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -27,7 +27,7 @@
 | 实现 | 来源 |
 | --- | --- |
 | string.MapConfigurator / string.PropertyConfigurator / string.BundleConfigurator | Map / Properties / ResourceBundle |
-| string.JsonConfigurator / string.YamlConfigurator | 本模块 conversion 的 JsonUtility / YamlUtility |
+| string.JsonConfigurator / string.YamlConfigurator | common 子项目 conversion 模块的 JsonUtility / YamlUtility |
 | string.XmlConfigurator / string.TomlConfigurator | javax.xml 直接解析 / tomlj（optional） |
 | type.ApacheConfigurator | commons-configuration2（optional） |
 | type.HoconConfigurator | typesafe config（optional） |

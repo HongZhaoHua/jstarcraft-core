@@ -1,11 +1,11 @@
 # com.jstarcraft.core.cache 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
 - 负责 `IdentityObject` 实例的 Cache-As-SoR 管理：注解元数据校验、实体与区域两类缓存的并发读写与索引维护、可插拔内存淘汰与持久化策略、Javassist 变更拦截及 Spring XML 装配。
-- 不负责底层存储访问实现（由 `jstarcraft-core-storage-api` 的 `StorageAccessor` 提供）与跨节点分布式缓存同步。模块概览见 [PROJECT.md](../../../../../../../PROJECT.md)。
+- 不负责底层存储访问实现（由 `jstarcraft-core-storage-api` 的 `StorageAccessor` 提供）与跨节点分布式缓存同步。子项目概览见 [PROJECT.md](../../../../../../../PROJECT.md)。
 
 ## 2. 核心接口与核心类
 

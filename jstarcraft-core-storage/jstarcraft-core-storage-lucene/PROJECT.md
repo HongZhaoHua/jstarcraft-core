@@ -1,14 +1,14 @@
 # jstarcraft-core-storage-lucene（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
-基于内嵌 Apache Lucene 的文档型存储模块：把带注解的实体对象自动转换为 Lucene `Document`，提供索引、检索、排序、分页与近实时更新，实现 jstarcraft-core-storage-api 的 `StorageAccessor` 契约。索引由本进程内的 `LuceneEngine` 管理（内存瞬时段 + 磁盘持久段），不依赖外部服务。
+基于内嵌 Apache Lucene 的文档型存储子项目：把带注解的实体对象自动转换为 Lucene `Document`，提供索引、检索、排序、分页与近实时更新，实现 jstarcraft-core-storage-api 的 `StorageAccessor` 契约。索引由本进程内的 `LuceneEngine` 管理（内存瞬时段 + 磁盘持久段），不依赖外部服务。
 
 ## 2. 结构
 
-生效代码只有本模块自己的 `src`（聚合器基目录下的 `src/` 是不参与构建的旧副本）。包划分如下：
+生效代码只有本子项目自己的 `src`（聚合器基目录下的 `src/` 是不参与构建的旧副本）。包划分如下：
 
 - `com.jstarcraft.core.storage.lucene`：访问器、引擎、元数据与两个段管理器，核心契约见 [MODULE.md](src/main/java/com/jstarcraft/core/storage/lucene/MODULE.md)。
 - `com.jstarcraft.core.storage.lucene.annotation`：实体注解 `LuceneConfiguration`、`LuceneIndex`、`LuceneSort`、`LuceneStore`、`LuceneTerm`。
@@ -19,9 +19,9 @@
 
 ## 3. 依赖
 
-- 项目内：`jstarcraft-core-storage-api`（`StorageAccessor` 等契约；codec、common 经它传递，`LuceneContext` 直接使用 codec 模块的 `CodecDefinition`/`Specification`）。
+- 项目内：`jstarcraft-core-storage-api`（`StorageAccessor` 等契约；codec、common 经它传递，`LuceneContext` 直接使用 codec 子项目的 `CodecDefinition`/`Specification`）。
 - 外部：lucene-core、lucene-codecs、lucene-analyzers-common、lucene-queryparser、lucene-highlighter、lucene-suggest，均为 8.6.2（版本管理在聚合器 `jstarcraft-core-storage/pom.xml`）。
-- 被谁依赖：仓库内没有其它模块依赖本模块（已核对全部 pom.xml）。
+- 被谁依赖：仓库内没有其它子项目依赖本子项目（已核对全部 pom.xml）。
 
 ## 4. 构建与运行
 

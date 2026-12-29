@@ -1,10 +1,10 @@
 # com.jstarcraft.core.io 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包（含 disk、git、hdfs、zookeeper、exception 子包）负责：以 `StreamManager` 契约统一"按路径对流资源的保存、废弃、检测、读取、遍历与取更新时间"六种操作，并基于不同存储介质提供实现。不负责：流的业务内容解释、存储介质的连接建立（使用方构造实现时传入目录、`Git`、`FileSystem` 或 `CuratorFramework` 对象）、目录级资源（各实现只把文件视为资源）。模块整体的结构、依赖与构建见 [PROJECT.md](../../../../../../../PROJECT.md)。
+本模块（含 disk、git、hdfs、zookeeper、exception 子包）负责：以 `StreamManager` 契约统一"按路径对流资源的保存、废弃、检测、读取、遍历与取更新时间"六种操作，并基于不同存储介质提供实现。不负责：流的业务内容解释、存储介质的连接建立（使用方构造实现时传入目录、`Git`、`FileSystem` 或 `CuratorFramework` 对象）、目录级资源（各实现只把文件视为资源）。所在子项目整体的结构、依赖与构建见 [PROJECT.md](../../../../../../../PROJECT.md)。
 
 ## 2. 核心接口与核心类
 
@@ -39,5 +39,5 @@
 ## 4. 设计决策
 
 - 一个接口、按介质拆实现包：六个操作抽象为 `StreamManager`，每种介质一个实现类，实现之间无共享基类（依据：根包仅一个接口、四个实现包的平行结构；理由：代码与笔记中未说明）。
-- 外部依赖全部 optional：每种介质对应的客户端库只在用该实现时才需要，因此 commons-net、jgit、hadoop-common、svnkit、curator-framework 都不传递给使用方（依据：模块 pom 中各依赖的 `<optional>true</optional>` 与实现类的 import 对应关系）。
+- 外部依赖全部 optional：每种介质对应的客户端库只在用该实现时才需要，因此 commons-net、jgit、hadoop-common、svnkit、curator-framework 都不传递给使用方（依据：子项目 pom 中各依赖的 `<optional>true</optional>` 与实现类的 import 对应关系）。
 - git 实现把资源变更直接映射为一次 Git 提交，使资源具备版本历史（依据：`GitLocalStreamManager.saveResource`/`waiveResource` 中的 `git.add`+`git.commit`；日期：未记录，2026-12-14 扫描确认仍生效）。

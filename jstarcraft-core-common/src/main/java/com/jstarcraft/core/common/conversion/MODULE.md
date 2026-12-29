@@ -1,11 +1,11 @@
 # com.jstarcraft.core.common.conversion 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
-> 模块整体定位与依赖见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 所在子项目的整体定位与依赖见 [PROJECT.md](../../../../../../../../PROJECT.md)。
 
 ## 1. 定位与边界
 
-本包负责数据格式转换：`ConversionUtility` 做任意对象到目标类型的通用转换；`json`/`xml`/`yaml` 子包分别基于 Jackson 的 JsonMapper/XmlMapper/YAMLMapper 做对象与 JSON/XML/YAML 字符串互转；`csv` 子包基于 Apache Commons CSV 做对象与 CSV 行互转；`csv.query` 子包生成 AWK 命令字符串，用于在 CSV 文件上执行查询与计数。本包不负责配置项读取（configuration 包负责），也不实际执行 AWK 命令，只生成命令字符串。
+本模块负责数据格式转换：`ConversionUtility` 做任意对象到目标类型的通用转换；`json`/`xml`/`yaml` 子包分别基于 Jackson 的 JsonMapper/XmlMapper/YAMLMapper 做对象与 JSON/XML/YAML 字符串互转；`csv` 子包基于 Apache Commons CSV 做对象与 CSV 行互转；`csv.query` 子包生成 AWK 命令字符串，用于在 CSV 文件上执行查询与计数。本模块不负责配置项读取（configuration 包负责），也不实际执行 AWK 命令，只生成命令字符串。
 
 ## 2. 核心接口与核心类
 
@@ -15,7 +15,7 @@
 - 相关：兜底链依赖 json 包；被 csv 包的 `CsvUtility` 调用做字段级转换。
 
 **JsonUtility**
-- 角色：JSON 工具，本包事实上的转换底座。
+- 角色：JSON 工具，本模块事实上的转换底座。
 - 职责：静态 `JsonMapper` 配置为字段可见、忽略未知属性、注册 `JavaTimeModule`；提供对象与字符串互转、字符串与 `JsonNode` 互转、`Type` 与 `JavaType` 互转、escape/unescape、格式化与 `convert`；`registerModule` 供外部注册自定义序列化器。
 - 相关：与 XmlUtility/YamlUtility 共用同一套 Jackson 配置模式。
 

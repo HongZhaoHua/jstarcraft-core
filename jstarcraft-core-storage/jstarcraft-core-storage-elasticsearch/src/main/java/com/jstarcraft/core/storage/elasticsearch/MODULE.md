@@ -1,6 +1,6 @@
 # com.jstarcraft.core.storage.elasticsearch 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -34,4 +34,4 @@
 2. 实体契约直接采用 spring-data-elasticsearch 注解（`@Document`/`@Id`/`@Version`/`@Field`），本模块不定义自有注解。依据：ElasticsearchMetadata 构造函数与测试实体 MockObject。日期：未记录（2026-12-14 扫描确认仍生效）。
 3. javassist 用于运行时生成实现 `Converter` 泛型接口的 JSON 编解码类（解决泛型接口的直接实现问题）；该用法当前只出现在测试代码，主代码未引用 javassist。依据：pom 依赖声明、测试 converter 包源码与包内 `javassist.txt` 笔记链接。日期：未记录（2026-12-14 扫描确认仍生效）。
 
-本包所属模块的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+本模块所属子项目的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。

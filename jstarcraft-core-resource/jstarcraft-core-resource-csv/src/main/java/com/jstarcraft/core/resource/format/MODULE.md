@@ -1,10 +1,10 @@
 # com.jstarcraft.core.resource.format 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-归属模块：[jstarcraft-core-resource-csv](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 CSV 解析实现（该包拆分在 7 个 resource jar 中），负责将 CSV 输入流反序列化为资源对象迭代器；不负责路径获取、索引构建与 Bean 注入。
+归属子项目：[jstarcraft-core-resource-csv](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 CSV 解析实现（该包拆分在 7 个 resource jar 中），负责将 CSV 输入流反序列化为资源对象迭代器；不负责路径获取、索引构建与 Bean 注入。
 
 ## 2. 核心接口与核心类
 

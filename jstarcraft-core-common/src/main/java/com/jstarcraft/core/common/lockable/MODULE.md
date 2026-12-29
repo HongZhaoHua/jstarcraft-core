@@ -1,11 +1,11 @@
 # com.jstarcraft.core.common.lockable 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
-> 模块整体定位与依赖见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 所在子项目的整体定位与依赖见 [PROJECT.md](../../../../../../../../PROJECT.md)。
 
 ## 1. 定位与边界
 
-本包负责方法级并发互斥：通过 `@LockableMethod` 注解加 AspectJ 切面，为任意方法按调用参数加锁。提供两种策略：链锁（把参数排序后依次加锁，避免交叉加锁死锁）与哈希锁（把参数哈希取模到固定锁数组）。本包只做进程内互斥，不涉及分布式锁，也不定义业务上的锁语义。
+本模块负责方法级并发互斥：通过 `@LockableMethod` 注解加 AspectJ 切面，为任意方法按调用参数加锁。提供两种策略：链锁（把参数排序后依次加锁，避免交叉加锁死锁）与哈希锁（把参数哈希取模到固定锁数组）。本模块只做进程内互斥，不涉及分布式锁，也不定义业务上的锁语义。
 
 ## 2. 核心接口与核心类
 
@@ -20,7 +20,7 @@
 - 相关：被 `LockableAspect` 拦截；`strategy()` 指向 `LockableStrategy` 实现。
 
 **LockableAspect**
-- 角色：`@Aspect` 切面，本包的装配入口。
+- 角色：`@Aspect` 切面，本模块的装配入口。
 - 职责：`@Around("@annotation(lock4Method)")` 拦截标注方法；按 `Method` 维度双检锁缓存 `LockableStrategy` 实例（经 `ReflectionUtility.getInstance(clazz, method)` 构造）；用 `ThreadLocal` 标记实现非强制锁的同线程重入放行。
 - 相关：依赖 `LockableStrategy` 与两个参数注解；reflection 包的 `ReflectionUtility` 负责策略实例化。
 

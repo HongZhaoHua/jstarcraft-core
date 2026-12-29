@@ -1,10 +1,10 @@
 # jstarcraft-core-script（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
-多语言动态脚本执行模块，为 JStarCraft Core 提供统一的 Java 类/方法导入上下文（`ScriptContext`）、表达式求值（`ScriptExpression`）与函数调用（`ScriptFunction`）抽象，覆盖 8 种脚本语言引擎。
+多语言动态脚本执行子项目，为 JStarCraft Core 提供统一的 Java 类/方法导入上下文（`ScriptContext`）、表达式求值（`ScriptExpression`）与函数调用（`ScriptFunction`）抽象，覆盖 8 种脚本语言引擎。
 
 ## 2. 结构
 

@@ -1,10 +1,10 @@
 # com.jstarcraft.core.storage.mybatis 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包是 `StorageAccessor` 在 MyBatis-Plus 3.1.0 上的关系型实现（模块级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：以继承 `BaseMapper` 的 Mapper 接口为注册单位，增删查改走 MyBatis-Plus 内置方法，条件查询与分页翻译为 `QueryWrapper` / `IPage`。不负责 SQL 脚本与建表（表结构由使用方管理，测试里借 hibernate 模块建表）、不管理数据源与事务（交给 Spring）。子包 `schema` 负责 Spring XML 命名空间装配。
+本模块是 `StorageAccessor` 在 MyBatis-Plus 3.1.0 上的关系型实现（子项目级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：以继承 `BaseMapper` 的 Mapper 接口为注册单位，增删查改走 MyBatis-Plus 内置方法，条件查询与分页翻译为 `QueryWrapper` / `IPage`。不负责 SQL 脚本与建表（表结构由使用方管理，测试里借 hibernate 子项目建表）、不管理数据源与事务（交给 Spring）。子包 `schema` 负责 Spring XML 命名空间装配。
 
 ## 2. 核心接口与核心类
 
@@ -39,6 +39,6 @@ schema 包三个类以表列出：
 ## 4. 设计决策
 
 - 以 Mapper 接口（继承 `BaseMapper`）而非实体为注册与元信息提取单位，实体类从接口泛型参数反推。理由：代码结构（MyBatisMetadata 构造器、MyBatisXmlParser 只收 BaseMapper 接口）。日期：未记录（2026-12-14 扫描确认仍生效）。
-- 列名解析规则：`@TableField` 显式指定优先，缺省驼峰转蛇形；与 hibernate 模块 `Camel2SnakeStrategy` 规则一致。理由：代码结构（MyBatisMetadata.getColumnName / camel2Snake）。日期：未记录（2026-12-14 扫描确认仍生效）。
+- 列名解析规则：`@TableField` 显式指定优先，缺省驼峰转蛇形；与 hibernate 子项目 `Camel2SnakeStrategy` 规则一致。理由：代码结构（MyBatisMetadata.getColumnName / camel2Snake）。日期：未记录（2026-12-14 扫描确认仍生效）。
 - 键值映射的大小写适配交给运行时探测：`getCaseStrategy` 读 `DatabaseMetaData` 决定 LOWER/UPPER/MIXED，结果缓存在访问器内。理由：代码结构（MyBatisAccessor.getCaseStrategy 与 queryIdentities 的键换算）。日期：未记录（2026-12-14 扫描确认仍生效）。
 - 分页依赖 MyBatis-Plus 的 `PaginationInterceptor`，使用方必须在 SqlSessionFactory 配置该插件。理由：代码结构（`mapper.selectPage`）与测试上下文 `MyBatisAccessorTestCase-context.xml` 的插件配置。日期：未记录（2026-12-14 扫描确认仍生效）。

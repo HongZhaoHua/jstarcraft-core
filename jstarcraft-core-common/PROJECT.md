@@ -1,19 +1,19 @@
 # jstarcraft-core-common（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
-JStarCraft Core 的最底层通用模块：提供全仓库复用的静态工具类与基础构件（反射、哈希、标识、配置项、位图、布隆过滤器、元组等）。它是依赖图的根，被 codec、storage-api、io、monitor、script 直接依赖，并经由它们传递到其余全部模块。
+JStarCraft Core 的最底层通用子项目：提供全仓库复用的静态工具类与基础构件（反射、哈希、标识、配置项、位图、布隆过滤器、元组等）。它是依赖图的根，被 codec、storage-api、io、monitor、script 直接依赖，并经由它们传递到其余全部子项目。
 
 ## 2. 结构
 
-单一 jar，无嵌套 Maven 模块。生效代码在 `src/main/java/com/jstarcraft/core` 的两个包：
+单一 jar，无嵌套子项目。生效代码在 `src/main/java/com/jstarcraft/core` 的两个模块：
 
 - [common](src/main/java/com/jstarcraft/core/common/MODULE.md)：基础构件层，19 个子包，见其"包一览表"。
 - [utility](src/main/java/com/jstarcraft/core/utility/MODULE.md)：通用工具类与基础数据结构。
 
-`com.jstarcraft.core` 包根与 `common.instantiation`、`common.net`、`common.schedule` 三个子包仅有作者笔记（txt），暂无代码。
+`com.jstarcraft.core` 顶层包与 `common.instantiation`、`common.net`、`common.schedule` 三个子包仅有作者笔记（txt），暂无代码。
 
 ## 3. 依赖
 

@@ -1,10 +1,10 @@
 # com.jstarcraft.core.storage.berkeley 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包是 `StorageAccessor` 在 Berkeley DB JE（内嵌键值库）上的实现（模块级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：实体用 JE 的 `@Entity` / `@Persistent` 注解声明，持久化进 `Environment` + `EntityStore`，并提供方法级事务切面、乐观版本控制、日志备份（`memorandum`）与模型变更迁移（`migration`）。不负责关系型/文档型/图型存储，不提供 SQL；数据目录与 JE 属性由 Spring XML 装配时给定。子包 `annotation`、`aspect`、`exception`、`memorandum`、`migration`、`schema` 的职责见第 2 节。
+本模块是 `StorageAccessor` 在 Berkeley DB JE（内嵌键值库）上的实现（子项目级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：实体用 JE 的 `@Entity` / `@Persistent` 注解声明，持久化进 `Environment` + `EntityStore`，并提供方法级事务切面、乐观版本控制、日志备份（`memorandum`）与模型变更迁移（`migration`）。不负责关系型/文档型/图型存储，不提供 SQL；数据目录与 JE 属性由 Spring XML 装配时给定。子包 `annotation`、`aspect`、`exception`、`memorandum`、`migration`、`schema` 的职责见第 2 节。
 
 ## 2. 核心接口与核心类
 

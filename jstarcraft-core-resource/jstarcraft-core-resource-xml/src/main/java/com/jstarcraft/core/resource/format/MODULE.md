@@ -1,10 +1,10 @@
 # com.jstarcraft.core.resource.format 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-归属模块：[jstarcraft-core-resource-xml](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 XML 实现（该包拆分在 7 个 resource jar 中），负责以 JAXB 解包包含多条资源元素的 XML 输入流；不负责路径读取与索引存储。
+归属子项目：[jstarcraft-core-resource-xml](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 XML 实现（该包拆分在 7 个 resource jar 中），负责以 JAXB 解包包含多条资源元素的 XML 输入流；不负责路径读取与索引存储。
 
 ## 2. 核心接口与核心类
 

@@ -1,6 +1,6 @@
 # com.jstarcraft.core.storage.lucene 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -46,7 +46,7 @@
 
 **LuceneContext**
 - 角色：转换器注册表与实体反射缓存（"搜索上下文"）。
-- 职责：静态 EnumMap 按 codec 模块的 `Specification` 登记九种 index/sort/store 转换器；解析 `CodecDefinition` 的每个 `ClassDefinition`，按字段注解生成三张 field→converter 表，注解的 `clazz` 属性可覆盖默认选择；`getInstance` 经 `ClassDefinition` 创建实体实例。
+- 职责：静态 EnumMap 按 codec 子项目的 `Specification` 登记九种 index/sort/store 转换器；解析 `CodecDefinition` 的每个 `ClassDefinition`，按字段注解生成三张 field→converter 表，注解的 `clazz` 属性可覆盖默认选择；`getInstance` 经 `ClassDefinition` 创建实体实例。
 - 相关：被 `LuceneAccessor`、`LuceneMetadata`、`ObjectIndexConverter` 等嵌套转换器使用。
 
 **IdConverter / JsonIdConverter**
@@ -99,7 +99,7 @@ id 类别不按 Specification 分派：`IdConverter` 由使用方整体注入一
 
 1. 采用"内存瞬时段 + 磁盘持久段"双目录结构，读取用 `MultiReader` 合并，`mergeManager()` 显式落盘。理由：代码与笔记中未说明，结构见 LuceneEngine 的组合与 `mergeManager` 实现。日期：未记录（2026-12-14 扫描确认仍生效）。
 2. 写入附加毫秒级 `_version`，搜索不删旧文档，而是重载 `LeafCollector` 按 createdIds/updatedIds/deletedIds 与版本号过滤，使瞬时段的变更近实时可见。依据：TransienceManager/PersistenceManager 的 `getCollector` 与 LuceneSearcher 的 `search` 重载。日期：未记录（2026-12-14 扫描确认仍生效）。
-3. 对象与 `Document` 的编解码建立在 codec 模块的 `CodecDefinition`/`Specification` 之上；字段按 index/sort/store 三类注解独立声明，默认转换器按 `Specification` 静态分派，注解 `clazz` 属性可覆盖。依据：LuceneContext 静态块、`parse` 方法与 LuceneAccessor 构造函数。日期：未记录（2026-12-14 扫描确认仍生效）。
+3. 对象与 `Document` 的编解码建立在 codec 子项目的 `CodecDefinition`/`Specification` 之上；字段按 index/sort/store 三类注解独立声明，默认转换器按 `Specification` 静态分派，注解 `clazz` 属性可覆盖。依据：LuceneContext 静态块、`parse` 方法与 LuceneAccessor 构造函数。日期：未记录（2026-12-14 扫描确认仍生效）。
 4. 主键在引擎层以 `IdConverter` 序列化后的字符串作为文档唯一键，同一键重复写入即更新。依据：LuceneAccessor 的 create/update/delete 与 TransienceManager 的 `updateDocument(Term)`。日期：未记录（2026-12-14 扫描确认仍生效）。
 
-本包所属模块的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+本模块所属子项目的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。

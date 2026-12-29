@@ -1,10 +1,10 @@
 # com.jstarcraft.core.communication 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包（含 annotation、command、exception、message、netty、session、schema 子包）负责：把标注注解的接口方法定义为指令，在客户端与服务端之间收发请求/响应消息，并管理会话生命周期。不负责：指令的业务实现（使用方提供接口实现对象）、业务内容的编解码算法（复用 codec 模块的 `ContentCodec`）、HTTP/WebSocket 等其他协议的传输（根包只有笔记，未实现）。模块整体的结构、依赖与构建见 [PROJECT.md](../../../../../../../PROJECT.md)。
+本模块（含 annotation、command、exception、message、netty、session、schema 子包）负责：把标注注解的接口方法定义为指令，在客户端与服务端之间收发请求/响应消息，并管理会话生命周期。不负责：指令的业务实现（使用方提供接口实现对象）、业务内容的编解码算法（复用 codec 子项目的 `ContentCodec`）、HTTP/WebSocket 等其他协议的传输（根包只有笔记，未实现）。所在子项目整体的结构、依赖与构建见 [PROJECT.md](../../../../../../../PROJECT.md)。
 
 ## 2. 核心接口与核心类
 

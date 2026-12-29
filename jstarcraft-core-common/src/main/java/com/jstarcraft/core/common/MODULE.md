@@ -1,11 +1,11 @@
 # com.jstarcraft.core.common 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
 common 是全仓库的基础构件层：提供跨模块契约（IdentityObject、LifecycleState、ApiData/ApiException）、类型与反射解析（reflection）、哈希函数（hash）、标识生成（identification）、配置项（configuration）、位图与布隆过滤器（bit/bloomfilter）、内存编译（compilation）、元组（tuple）、数据格式转换与选择器（conversion/selection）、历法表达式（instant）、组合锁切面（lockable）、加解密与验证码（security）。
-不负责：业务逻辑；Spring XML 装配（本包内无 spring.handlers/schema）；网络与调度（net、schedule 仅有笔记）。
+不负责：业务逻辑；Spring XML 装配（本模块内无 spring.handlers/schema）；网络与调度（net、schedule 仅有笔记）。
 
 ## 2. 核心接口与核心类
 
@@ -27,7 +27,7 @@ common 是全仓库的基础构件层：提供跨模块契约（IdentityObject�
 **IoUtility**
 - 角色：IO 工具类。
 - 职责：继承 commons-io 的 IOUtils，原样暴露其静态方法，无新增成员。
-- 相关：codec 等模块直接使用。
+- 相关：codec 等子项目直接使用。
 
 ### 包一览表
 

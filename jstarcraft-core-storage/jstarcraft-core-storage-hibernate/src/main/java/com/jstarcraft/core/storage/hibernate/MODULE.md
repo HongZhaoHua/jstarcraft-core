@@ -1,10 +1,10 @@
 # com.jstarcraft.core.storage.hibernate 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包是 `StorageAccessor` 在 Hibernate 5 上的关系型实现（模块级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：以 JPA 注解声明实体与索引，以 HQL 和 JPA Criteria 表达契约查询，经 Spring ORM 的 `HibernateTemplate` 执行。不负责实体的注解定义与建表脚本（由使用方的 ORM 映射决定），不提供自定义 Spring XML 命名空间，也不管理数据源。
+本模块是 `StorageAccessor` 在 Hibernate 5 上的关系型实现（子项目级信息见 [PROJECT.md](../../../../../../../../PROJECT.md)）：以 JPA 注解声明实体与索引，以 HQL 和 JPA Criteria 表达契约查询，经 Spring ORM 的 `HibernateTemplate` 执行。不负责实体的注解定义与建表脚本（由使用方的 ORM 映射决定），不提供自定义 Spring XML 命名空间，也不管理数据源。
 
 ## 2. 核心接口与核心类
 
@@ -21,7 +21,7 @@
 **Camel2SnakeStrategy**
 - 角色：Hibernate `PhysicalNamingStrategy` 实现。
 - 职责：把逻辑名（表、列、schema、catalog、sequence）统一转成蛇形物理名，小写、点转下划线、驼峰边界插下划线。
-- 相关：由使用方配到 `LocalSessionFactoryBean.physicalNamingStrategy`；与 `mybatis` 模块的列名换算规则一致。
+- 相关：由使用方配到 `LocalSessionFactoryBean.physicalNamingStrategy`；与 `mybatis` 子项目的列名换算规则一致。
 
 **JsonType**
 - 角色：Hibernate `UserType`，JSON 列映射。

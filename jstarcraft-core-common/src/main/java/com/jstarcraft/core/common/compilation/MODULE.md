@@ -1,11 +1,11 @@
 # com.jstarcraft.core.common.compilation 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
 在内存中把 Java 源码编译为字节码并加载为 Class：javax.tools 的系统 JavaCompiler 加自定义 FileManager 加 URLClassLoader。依赖 JDK tools.jar（根 pom 中 jdk.tools 为 system 范围，指向 `JAVA_HOME/lib/tools.jar`）。
-不负责：脚本引擎执行（script 模块）与字节码增强。
+不负责：脚本引擎执行（script 子项目）与字节码增强。
 
 ## 2. 核心接口与核心类
 

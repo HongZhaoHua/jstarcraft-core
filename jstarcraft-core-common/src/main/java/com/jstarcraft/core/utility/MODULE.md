@@ -1,6 +1,6 @@
 # com.jstarcraft.core.utility 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -17,7 +17,7 @@ utility 提供全仓库通用的静态工具类与基础数据结构：字符串
 **KeyValue**
 - 角色：可变键值对。
 - 职责：getKey/setKey、getValue/setValue（setter 返回旧值）；equals/hashCode 基于 EqualsBuilder/HashCodeBuilder；标注 @CsvConfiguration 与 @JsonIgnore 支持序列化。
-- 相关：io 等模块将其作为通用二元结构；16 个 Double2XxxKeyValue 等基本类型特化版避免装箱。
+- 相关：io 等子项目将其作为通用二元结构；16 个 Double2XxxKeyValue 等基本类型特化版避免装箱。
 
 **NumberUtility**
 - 角色：数值转换工具，继承 org.apache.commons.lang3.math.NumberUtils。
@@ -32,7 +32,7 @@ utility 提供全仓库通用的静态工具类与基础数据结构：字符串
 **PackageUtility**
 - 角色：包扫描工具。
 - 职责：PackageScanner 按包名扫描 file 与 jar 协议下的 .class，跳过含 `$` 的匿名类；用 ClassLoader.loadClass 而非 Class.forName，避免触发 static 初始化。
-- 相关：io 等需要按包发现类的模块使用。
+- 相关：io 等需要按包发现类的子项目使用。
 
 **RandomUtility**
 - 角色：随机数统一入口。

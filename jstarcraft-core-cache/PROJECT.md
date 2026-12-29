@@ -1,10 +1,10 @@
 # jstarcraft-core-cache（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
-实现 Cache-As-SoR 模式的内存与持久化一体化缓存模块，位于 `jstarcraft-core-storage-api` 之上，统一管理缓存对象的内存淘汰、变更拦截与同步/异步持久化。
+实现 Cache-As-SoR 模式的内存与持久化一体化缓存子项目，位于 `jstarcraft-core-storage-api` 之上，统一管理缓存对象的内存淘汰、变更拦截与同步/异步持久化。
 
 ## 2. 结构
 
@@ -23,7 +23,7 @@
 - 项目内 compile 依赖：`jstarcraft-core-storage-api`（传递引入 `jstarcraft-core-codec`、`jstarcraft-core-common` 及 Spring Context、ConcurrentLinkedHashMap 等）。
 - 外部 compile 依赖：`org.javassist:javassist` 3.24.1-GA。
 - test 依赖：`jstarcraft-core-storage-berkeley`、`-hibernate`、`-mongo`、`-mybatis`，以及 `junit` 4.13.1、`spring-test` 5.3.13、`commons-dbcp2` 2.6.0、`h2` 2.1.214、`mysql-connector-java` 8.0.30、`de.flapdoodle.embed.mongo` 3.4.8、`curator-test` 4.2.0 与 Log4j2 桥接器。
-- 被谁依赖：仓库内无其他模块依赖本模块。
+- 被谁依赖：仓库内无其他子项目依赖本子项目。
 
 ## 4. 构建与运行
 

@@ -1,6 +1,6 @@
 # jstarcraft-core-storage-hibernate（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
@@ -14,7 +14,7 @@
 - `Camel2SnakeStrategy`：Hibernate 物理命名策略，驼峰转蛇形。
 - `JsonType` / `ZipJsonType`：把复杂对象字段以 JSON（TEXT 列）或压缩 JSON（BLOB 列）落库的 Hibernate UserType。
 
-包根有设计笔记 `hibernate.txt`（ddl-auto、继承映射、PhysicalNamingStrategy 等参考链接）。本模块没有 schema 包，不提供自定义 Spring XML 命名空间。
+顶层包里有设计笔记 `hibernate.txt`（ddl-auto、继承映射、PhysicalNamingStrategy 等参考链接）。本子项目没有 schema 包，不提供自定义 Spring XML 命名空间。
 
 ## 3. 依赖
 

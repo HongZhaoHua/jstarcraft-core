@@ -1,6 +1,6 @@
 # jstarcraft-core-storage-berkeley（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
@@ -18,7 +18,7 @@
 - `migration`：`Migrator` 等，模型变更时的 RawStore 级数据迁移。
 - `schema`：`BerkeleyAccessorFactory` / `BerkeleyXmlParser` / `BerkeleyXmlHandler`，Spring XML 装配。
 
-包根有设计笔记 `berkeley.txt`（JE 配置与官方文档链接）。`src/main/resources` 提供 `berkeley.xsd` 与 `META-INF/spring.handlers`、`spring.schemas`。
+顶层包里有设计笔记 `berkeley.txt`（JE 配置与官方文档链接）。`src/main/resources` 提供 `berkeley.xsd` 与 `META-INF/spring.handlers`、`spring.schemas`。
 
 ## 3. 依赖
 

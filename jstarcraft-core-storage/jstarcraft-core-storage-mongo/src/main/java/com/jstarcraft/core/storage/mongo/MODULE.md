@@ -1,6 +1,6 @@
 # com.jstarcraft.core.storage.mongo 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -42,4 +42,4 @@
 3. 装配提供 Spring XML 命名空间（`http://www.jstarcraft.com/core/storage/mongo`），主代码不使用 `@Component` 注解装配。依据：schema 包三件套与 `META-INF/spring.handlers`。日期：未记录（2026-12-14 扫描确认仍生效）。
 4. 实体契约直接采用 spring-data-mongodb 注解（`@Document`/`@Id`/`@Indexed`/`@Version`），本模块不定义自有注解。依据：MongoMetadata 构造函数。日期：未记录（2026-12-14 扫描确认仍生效）。
 
-本包所属模块的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+本模块所属子项目的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。

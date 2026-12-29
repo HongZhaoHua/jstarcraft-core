@@ -1,14 +1,14 @@
 # jstarcraft-core-resource-yaml（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
-YAML 格式静态资源适配器模块，为 `jstarcraft-core-resource-api` 提供 YAML 序列文件的反序列化能力。隶属于聚合器 [jstarcraft-core-resource](../PROJECT.md)。
+YAML 格式静态资源适配器子项目，为 `jstarcraft-core-resource-api` 提供 YAML 序列文件的反序列化能力。隶属于聚合器 [jstarcraft-core-resource](../PROJECT.md)。
 
 ## 2. 结构
 
-- `com.jstarcraft.core.resource.format`：仅包含 `YamlFormatAdapter`，契约见 [MODULE.md](src/main/java/com/jstarcraft/core/resource/format/MODULE.md)（与聚合器下其他模块共享此包）。
+- `com.jstarcraft.core.resource.format`：仅包含 `YamlFormatAdapter`，契约见 [MODULE.md](src/main/java/com/jstarcraft/core/resource/format/MODULE.md)（与聚合器下其他子项目共享此包）。
 
 ## 3. 依赖
 

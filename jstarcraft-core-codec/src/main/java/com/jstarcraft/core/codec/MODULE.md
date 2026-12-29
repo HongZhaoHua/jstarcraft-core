@@ -1,15 +1,15 @@
 # com.jstarcraft.core.codec 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-本包是 JStarCraft Core 的消息编解码契约层：`ContentCodec` 是全部格式的统一入口，`specification` 子包是各格式共用的类型登记与属性选择模型。它负责"Java 对象如何与字节流互转"的类型收集、属性挑选与格式分派，不负责网络传输、持久化映射和具体中间件；`bson`、`hocon`、`properties`、`protobuf`、`rdf`、`smile`、`toml` 七个格式包仅有设计笔记，暂无代码。
+本模块是 JStarCraft Core 的消息编解码契约层：`ContentCodec` 是全部格式的统一入口，`specification` 子包是各格式共用的类型登记与属性选择模型。它负责"Java 对象如何与字节流互转"的类型收集、属性挑选与格式分派，不负责网络传输、持久化映射和具体中间件；`bson`、`hocon`、`properties`、`protobuf`、`rdf`、`smile`、`toml` 七个格式包仅有设计笔记，暂无代码。
 
 ## 2. 核心接口与核心类
 
 **ContentCodec**
-- 角色：全部格式的统一编解码接口，模块根包的契约。
+- 角色：全部格式的统一编解码接口，模块顶层包的契约。
 - 职责：约定 `encode(Type, Object, OutputStream)`、`encode(Type, Object)`、`decode(Type, InputStream)`、`decode(Type, byte[])` 四个方法，全部按 `java.lang.reflect.Type` 表达类型。
 - 相关：12 个格式包各有一个实现；`storage-api`、`communication`、`event` 是使用方。
 
@@ -30,7 +30,7 @@
 
 **ClassMatcher**
 - 角色：`Class` 到值 `T` 的匹配器，键为内部类 `Clazz`（缓存类名与哈希，按引用相等比较）。
-- 职责：`set(Class, T)` 向类、接口两张映射登记；`match(Class)` 依次按精确类、`Enum.class` 兜底、父类链、数组兼容性、接口继承链查找。本包主流程未使用它，仅 `ClassMatcherTestCase` 覆盖。
+- 职责：`set(Class, T)` 向类、接口两张映射登记；`match(Class)` 依次按精确类、`Enum.class` 兜底、父类链、数组兼容性、接口继承链查找。本模块主流程未使用它，仅 `ClassMatcherTestCase` 覆盖。
 - 相关：独立于 `CodecDefinition`。
 
 **ProtocolConfiguration**
@@ -81,7 +81,7 @@
 ## 3. 协作关系
 
 1. 使用方把业务涉及的全部 `Type` 交给 `CodecDefinition.instanceOf(types)` 得到协议定义，再用它构造所选格式的 `XxxContentCodec`，如 `new JsonContentCodec(definition)`、`new StandardContentCodec(definition)`、`new KryoContentCodec(true, 5, definition)`；Avro 与 Thrift 的构造器分别另收编解码器工厂与 `Function<TTransport, TProtocol>`。
-2. 编码：入口先调 `Specification.getSpecification(type)`（`Specification` 在 common 模块的 `com.jstarcraft.core.common.reflection` 包）定规范，standard/csv/thrift 据此从上下文的静态 `EnumMap` 取 `XxxConverter`，并经 `codecDefinition.getClassDefinition(...)` 取类型定义；对象转换器用 `ClassDefinition.getInstance()` 建实例，逐个 `PropertyDefinition.getValue` 并按属性规范递归分派，最后按同样顺序反向完成解码：读类型头、查定义、建实例、逐属性赋值。standard 用 `StandardReference` 把重复出现的对象记为引用索引。
+2. 编码：入口先调 `Specification.getSpecification(type)`（`Specification` 在 common 子项目的 `com.jstarcraft.core.common.reflection` 包）定规范，standard/csv/thrift 据此从上下文的静态 `EnumMap` 取 `XxxConverter`，并经 `codecDefinition.getClassDefinition(...)` 取类型定义；对象转换器用 `ClassDefinition.getInstance()` 建实例，逐个 `PropertyDefinition.getValue` 并按属性规范递归分派，最后按同样顺序反向完成解码：读类型头、查定义、建实例、逐属性赋值。standard 用 `StandardReference` 把重复出现的对象记为引用索引。
 3. Jackson 系格式（json/cbor/ion/yaml/msgpack）不走 Converter：`JsonUtility.type2Java(type)` 把 `Type` 转成 Jackson JavaType 后直接读写，`Type` 本身的值由 common 的 `TypeJacksonSerializer`/`TypeJacksonDeserializer` 处理。
 ## 4. 设计决策
 

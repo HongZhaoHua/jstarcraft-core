@@ -1,10 +1,10 @@
 # com.jstarcraft.core.resource.format 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-归属模块：[jstarcraft-core-resource-excel](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 Excel 实现（该包拆分在 7 个 resource jar 中），提供基于 EasyExcel 的 `XlsFormatAdapter` 与基于 Apache POI SAX 的 `XlsxFormatAdapter`；不负责路径读取与索引存储。
+归属子项目：[jstarcraft-core-resource-excel](../../../../../../../../PROJECT.md)。本模块贡献 `com.jstarcraft.core.resource.format` 包的 Excel 实现（该包拆分在 7 个 resource jar 中），提供基于 EasyExcel 的 `XlsFormatAdapter` 与基于 Apache POI SAX 的 `XlsxFormatAdapter`；不负责路径读取与索引存储。
 
 ## 2. 核心接口与核心类
 

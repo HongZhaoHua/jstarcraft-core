@@ -1,6 +1,6 @@
 # com.jstarcraft.core.storage.neo4j 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
@@ -36,4 +36,4 @@
 3. 实体发现基于 `SessionFactory` 的 `persistentEntities` 而非外部传入类集合（storage 家族中其它访问器均为构造传类集合）。依据：Neo4jAccessor 构造函数与 Neo4jAccessorTestCase 装配方式。日期：未记录（2026-12-14 扫描确认仍生效）。
 4. 节点与关系实体共用同一套元数据与访问逻辑，关系实体通过 `@StartNode`/`@EndNode` 关联节点。依据：Neo4jMetadata 构造函数与测试 MockRelation。日期：未记录（2026-12-14 扫描确认仍生效）。
 
-本包所属模块的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。
+本模块所属子项目的定位、依赖与构建见 [PROJECT.md](../../../../../../../../PROJECT.md)。

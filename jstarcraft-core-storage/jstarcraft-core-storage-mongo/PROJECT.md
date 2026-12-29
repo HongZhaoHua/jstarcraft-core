@@ -1,6 +1,6 @@
 # jstarcraft-core-storage-mongo（PROJECT.md）
 
-> 动这个模块之前阅读。只写长期稳定的内容：模块的定位、结构、依赖。类的职责放各个包的 MODULE.md，未处置的问题放 ISSUES.md。
+> 动这个子项目之前阅读。只写长期稳定的内容：子项目的定位、结构、依赖。类的职责放各模块的 MODULE.md，未处置的问题放各模块的 ISSUES.md。
 
 ## 1. 定位
 
@@ -8,7 +8,7 @@
 
 ## 2. 结构
 
-生效代码只有本模块自己的 `src`（聚合器基目录下的 `src/` 是不参与构建的旧副本）。包划分如下：
+生效代码只有本子项目自己的 `src`（聚合器基目录下的 `src/` 是不参与构建的旧副本）。包划分如下：
 
 - `com.jstarcraft.core.storage.mongo`：`MongoAccessor` 与 `MongoMetadata`，见 [MODULE.md](src/main/java/com/jstarcraft/core/storage/mongo/MODULE.md)。
 - `com.jstarcraft.core.storage.mongo.schema`：Spring XML 命名空间装配（`MongoXmlHandler`、`MongoXmlParser`、`MongoAccessorFactory`）。
