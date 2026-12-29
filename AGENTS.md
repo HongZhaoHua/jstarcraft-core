@@ -10,11 +10,11 @@
 | `AGENTS.md` | 原则、速查规则、纪律 | 始终在上下文里 |
 | `DESIGN.md` | 设计规范、设计层面的注意事项 | 设计阶段开工前 |
 | `CODE.md` | 编码规范与风格、编码层面的注意事项、现状偏差、本项目接受的写法 | 编码阶段开工前 |
-| `<模块目录>/PROJECT.md` | 模块的背景与整体结构 | 动这个模块之前 |
-| `<包根>/MODULE.md` | 核心接口、核心类和它们的关系，仍然生效的设计决策 | 动这个包之前 |
-| `<包根>/ISSUES.md` | 未处置的问题与待办 | 动这个包之前 |
+| `<项目目录>/PROJECT.md` | 项目的背景与整体结构 | 动这个项目之前 |
+| `<模块目录>/MODULE.md` | 核心接口、核心类和它们的关系，仍然生效的设计决策 | 动这个模块之前 |
+| `<模块目录>/ISSUES.md` | 未处置的问题与待办 | 动这个模块之前 |
 
-`DESIGN.md` 和 `CODE.md` 随本方法论一起建立。模块文档和包文档在第一次记录经验时建立，还没有的，读的时候跳过。
+`DESIGN.md` 和 `CODE.md` 随本方法论一起建立。`PROJECT.md` 每个项目一份，子项目也算项目；`MODULE.md`、`ISSUES.md` 每个模块一份。这三种都在第一次记录经验时建立，还没有的，读的时候跳过。
 
 **使用规则**
 
@@ -30,12 +30,13 @@
 - 先推演方案，再评估方案。思考、设计、编码、重构任何改动之前，先推演涉及的类和与它们相关的类：各自是什么角色、承担什么职责；这次改动会改变哪些职责和必须保持的约束，波及哪些协作方。规范和检查清单只能发现违规，代替不了这一步推演。
 - 不附和。用户提出的方案同样要经过推演，未经推演就同意是失职。同意要给出从业务出发的理由；认为不合理或有更好的位置时，主动提出替代方案并论证，不因用户已经定了调就收回判断。
 - 不要轻易造轮子。尽量复用现有的装配类、业务类和工具类。
+- 由简入繁，迭代到完善。设计和实现一个模块或方案时，从最简的设计和实现（骨架）开始，每一级都要能跑通；当前一级满足不了需求时再升到下一级，逐步迭代到完善版本。简的是能力，不是推演：骨架是角色、职责、边界的最小主干，不是“先不想、能跑就行”；每一级都是逐步验证实现跟推演是否一致，不一致就快速失败、快速修正。理由：最危险的假设应该最先被证伪；方向会在反馈里变，铺开的越多，跟着动的越多；缺什么，要骨架跑起来才看得见；改错的成本不对称；越复杂的做法潜在的依赖和故障越多。例如：先用事务；不够再加本地锁；要多实例部署时才上分布式锁。
 <!-- methodology:end -->
 
 ## 项目速查
 
-- **以 Maven reactor 为准**：仓库共 28 个 Maven 工程——根 pom、9 个顶层 jar 模块、`jstarcraft-core-storage` 和 `jstarcraft-core-resource` 两个聚合器及其 16 个嵌套 jar 模块。模块表见 `DESIGN.md` 第 1 节。
-- **不要读写这些目录**：`jstarcraft-core-event/jstarcraft-core-event-*`、`jstarcraft-core-resource/src`、`jstarcraft-core-storage/src`、`jstarcraft-core-storage/jstarcraft-core-storage-{cassandra,couchbase,dynamo,hbase}`。它们被 git 跟踪，但不参与构建，是旧副本或占位目录；生效代码只在 reactor 里各模块自己的 `src` 下。
-- **构建**：JDK 8 + Maven 3.6.3。仓库根目录执行 `mvn -o -B test-compile` 编译全部模块；`mvn -pl <模块相对路径> -am test -Dtest=<用例或套件> -DfailIfNoTests=false` 跑指定模块的测试。
-- **文档入口**：动一个模块之前先读它目录下的 `PROJECT.md`，再读包根下的 `MODULE.md`；`jstarcraft-core-common` 的各个业务包各有自己的 `MODULE.md`。
-- **README 不能当作事实来源**：根 `README.md` 的模块依赖表和特性清单与 pom、源码有多处不一致，以 pom、源码和各 `PROJECT.md` 为准。
+- **以 Maven reactor 为准**：仓库共 28 个 Maven 工程——根 pom、9 个顶层 jar 子项目、`jstarcraft-core-storage` 和 `jstarcraft-core-resource` 两个聚合器及其 16 个嵌套 jar 子项目。子项目表见 `DESIGN.md` 第 1 节。
+- **不要读写这些目录**：`jstarcraft-core-event/jstarcraft-core-event-*`、`jstarcraft-core-resource/src`、`jstarcraft-core-storage/src`、`jstarcraft-core-storage/jstarcraft-core-storage-{cassandra,couchbase,dynamo,hbase}`。它们被 git 跟踪，但不参与构建，是旧副本或占位目录；生效代码只在 reactor 里各子项目自己的 `src` 下。
+- **构建**：JDK 8 + Maven 3.6.3。仓库根目录执行 `mvn -o -B test-compile` 编译全部子项目；`mvn -pl <子项目相对路径> -am test -Dtest=<用例或套件> -DfailIfNoTests=false` 跑指定子项目的测试。
+- **文档入口**：动一个子项目之前先读它目录下的 `PROJECT.md`；动一个模块之前读它顶层包下的 `MODULE.md`；`jstarcraft-core-common` 下的各个模块（各业务包）各有自己的 `MODULE.md`。
+- **README 不能当作事实来源**：根 `README.md` 的子项目依赖表和特性清单与 pom、源码有多处不一致，以 pom、源码和各 `PROJECT.md` 为准。

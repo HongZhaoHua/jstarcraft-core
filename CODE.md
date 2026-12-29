@@ -6,7 +6,7 @@
 
 **包**
 
-- 模块的根包是 `com.jstarcraft.core.<模块>`，例如 `cache`、`codec`、`storage.hibernate`、`resource.format`。
+- 子项目的根包是 `com.jstarcraft.core.<模块>`，例如 `cache`、`codec`、`storage.hibernate`、`resource.format`。
 - 公共子包名固定：`annotation` 放注解，`exception` 放异常，`schema` 放 Spring XML 装配类。实现子包按后端、格式或语言命名，全小写。
 - `common` 里一个业务领域一个子包，例如 `common.instant`、`common.selection`；跨领域的静态工具类集中在 `com.jstarcraft.core.utility`。
 - 测试类与被测类同包，放在 `src/test/java`。
@@ -32,7 +32,7 @@
 | `Exception`（39） | 异常 | `CodecException` |
 | `XmlHandler`、`XmlParser` | Spring XML 命名空间的处理器与解析器 | `CacheXmlHandler`、`CacheXmlParser` |
 
-每个模块内部按“前缀是后端、格式或语言，后缀是角色”组合：`<后端>Accessor` 与 `<后端>Metadata`、`<格式>ContentCodec`、`<后端>EventChannel`、`<后端>TransactionManager`、`<语言>Expression` 与 `<语言>Function`、`<格式>FormatAdapter`、`<来源>PathAdapter`。
+每个子项目内部按“前缀是后端、格式或语言，后缀是角色”组合：`<后端>Accessor` 与 `<后端>Metadata`、`<格式>ContentCodec`、`<后端>EventChannel`、`<后端>TransactionManager`、`<语言>Expression` 与 `<语言>Function`、`<格式>FormatAdapter`、`<来源>PathAdapter`。
 
 **方法**
 
@@ -59,7 +59,7 @@
 
 ## 3. 常用类型与工具
 
-先找现成的工具，不另写一套。各类的职责见 `com.jstarcraft.core.utility` 和 `common` 各包的 `MODULE.md`。
+先找现成的工具，不另写一套。各类的职责见 `com.jstarcraft.core.utility` 和 `common` 各模块的 `MODULE.md`。
 
 | 需要 | 用什么 |
 |---|---|
@@ -138,17 +138,17 @@ public class CodecTestSuite {
 
 - 被测对象的依赖在测试里直接构造或由 Spring 上下文装配，不用 mock 框架。
 - 外部中间件用 test 作用域的内嵌实现，例如 kafka-junit4、embedded-redis；关系型数据库用 H2。
-- 跑法：仓库根目录执行 `mvn -pl <模块相对路径> -am test -Dtest=<用例或套件> -DfailIfNoTests=false`。已验证可用：`mvn -pl jstarcraft-core-codec -am test -Dtest=CodecDefinitionTestCase -DfailIfNoTests=false`。
+- 跑法：仓库根目录执行 `mvn -pl <子项目相对路径> -am test -Dtest=<用例或套件> -DfailIfNoTests=false`。已验证可用：`mvn -pl jstarcraft-core-codec -am test -Dtest=CodecDefinitionTestCase -DfailIfNoTests=false`。
 
 ## 6. 构建与提交
 
 - 环境：JDK 8、Maven 3.6.3。`common` 依赖 system 作用域的 `jdk.tools`（`${JAVA_HOME}/lib/tools.jar`），这个文件只有 JDK 8 有，所以要用 JDK 8 构建。
 - 全量编译：仓库根目录执行 `mvn -o -B test-compile`。2026-12-14 验证通过，约 1 分钟。`-o` 表示离线，依赖已缓存时可用。
-- 只构建一个模块：`mvn -pl <模块相对路径> -am <目标>`。在 `jstarcraft-core-storage` 或 `jstarcraft-core-resource` 目录下直接执行 Maven，会构建聚合器和它的全部嵌套模块。
+- 只构建一个子项目：`mvn -pl <子项目相对路径> -am <目标>`。在 `jstarcraft-core-storage` 或 `jstarcraft-core-resource` 目录下直接执行 Maven，会构建聚合器和它的全部嵌套子项目。
 - 版本：所有工程固定为 `1.0`，不带 `SNAPSHOT`。父坐标是 `com.jstarcraft:jstarcraft-core:1.0`。
 - 分支：`develop`。本地提交直接在 `develop` 上做，并定期快进合并上游 `HongZhaoHua/jstarcraft-core` 的 `develop`。
 - 提交信息：中文短语，说明这次做了什么，句末加半角句点。例如「升级Jackson依赖.」「重构验证码生成.」「支持获取索引.」。
-- 忽略规则：根 `.gitignore` 只忽略 `/.project` 和 `/.gitignore`；各模块的 `.gitignore` 忽略 `/target/` 和 Eclipse 的配置文件。
+- 忽略规则：根 `.gitignore` 只忽略 `/.project` 和 `/.gitignore`；各子项目的 `.gitignore` 忽略 `/target/` 和 Eclipse 的配置文件。
 
 ## 7. 注意事项
 
@@ -156,7 +156,7 @@ public class CodecTestSuite {
   - 现象：各包目录下有 `<主题>.txt`，例如 `codec/codec.txt`、`storage/database.txt`、`lucene/lucene.md`，内容是设计约束、待办和参考链接。
   - 原因：作者把笔记和代码放在一个目录。它们不在 `src/main/resources` 下，不会被打进 jar。
   - 做法：动一个包之前读它的笔记，里面有约束，例如 `codec.txt` 写明类型必须有无参构造器。不要删除或移动这些文件。一个包只有笔记、没有 Java 文件，表示功能尚未实现。
-  - 笔记会过时，以代码为准。例如 `lucene.md` 教程用的 `@SearchIndex`、`@SearchSort`、`@SearchStore` 和模块 `jstarcraft-core-orm` 在仓库里都已不存在，现行的注解是 `LuceneIndex`、`LuceneSort`、`LuceneStore`。
+  - 笔记会过时，以代码为准。例如 `lucene.md` 教程用的 `@SearchIndex`、`@SearchSort`、`@SearchStore` 和子项目 `jstarcraft-core-orm` 在仓库里都已不存在，现行的注解是 `LuceneIndex`、`LuceneSort`、`LuceneStore`。
   - 依据：源码目录清单；全仓库搜索这四个名字的结果。
 - **不要手改生成代码，要改就改语法文件再重新生成。**
   - `common.reflection` 包里的 `TypeLexer`、`TypeParser`、`TypeBaseListener`、`TypeBaseVisitor`、`TypeListener`、`TypeVisitor` 由 ANTLR 根据 `src/main/resources/antlr/Type.g4` 生成，文件头写着 `Generated from Type.g4 by ANTLR 4.8`。
@@ -167,9 +167,9 @@ public class CodecTestSuite {
   - 原因：平台编码是 GBK，源码是 UTF-8，控制台解码不一致。
   - 做法：看 `BUILD SUCCESS` 或 `BUILD FAILURE` 判断结果。
   - 依据：2026-12-14 的 `mvn -o -B test-compile` 日志。
-- **跑测试会在模块目录里留下未跟踪的产物。**
+- **跑测试会在子项目目录里留下未跟踪的产物。**
   - 现象：`CodecDefinitionTestCase` 运行后，`jstarcraft-core-codec` 下多出 `codec/definition` 文件；io 的用例运行后，`jstarcraft-core-io` 下多出 `disk/`、`hdfs/` 目录。
-  - 原因：测试用相对路径写文件，而 Maven 的工作目录就是模块目录。
+  - 原因：测试用相对路径写文件，而 Maven 的工作目录就是子项目目录。
   - 做法：这些产物不在 `.gitignore` 里，提交前不要把它们加进去，可以删除。
   - 依据：`CodecDefinitionTestCase` 第 28 行 `new File("codec/definition")`；`DiskStreamManagerTestCase` 用 `new DiskStreamManager("disk")`；`HdfsStreamManagerTestCase` 用 `new HdfsStreamManager(system, "hdfs")`。
 

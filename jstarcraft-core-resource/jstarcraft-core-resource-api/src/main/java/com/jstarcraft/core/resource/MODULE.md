@@ -1,10 +1,10 @@
 # com.jstarcraft.core.resource 契约（MODULE.md）
 
-> 动这个包之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
+> 动这个模块之前阅读。只写长期稳定的内容：核心接口、核心类的职责与关系，仍然生效的设计决策。未处置的问题放同目录的 ISSUES.md。
 
 ## 1. 定位与边界
 
-归属模块：[jstarcraft-core-resource-api](../../../../../../../PROJECT.md)。本包及子包负责静态配置资源的注解元数据解析、路径读取、主键与单值/多值索引构建、读写锁并发保护、热重载观察者同步更新及 Spring XML 装配。不负责具体文件格式的反序列化解析——`com.jstarcraft.core.resource.format` 包拆分在 7 个 jar 中，本模块仅定义 `FormatAdapter` 接口，具体实现由 6 个格式子模块提供；也不负责文件变更侦测调度（由外部调用 `ResourceStorage.loadManager(Class<?>)` 触发重载）。
+归属子项目：[jstarcraft-core-resource-api](../../../../../../../PROJECT.md)。本模块（含子包）负责静态配置资源的注解元数据解析、路径读取、主键与单值/多值索引构建、读写锁并发保护、热重载观察者同步更新及 Spring XML 装配。不负责具体文件格式的反序列化解析——`com.jstarcraft.core.resource.format` 包拆分在 7 个 jar 中，本模块仅定义 `FormatAdapter` 接口，具体实现由 6 个格式子项目提供；也不负责文件变更侦测调度（由外部调用 `ResourceStorage.loadManager(Class<?>)` 触发重载）。
 
 ## 2. 核心接口与核心类
 
@@ -26,7 +26,7 @@
 **FormatAdapter**（`format` 子包）
 - 角色：资源格式反序列化扩展点接口。
 - 职责：声明 `<E> Iterator<E> iterator(Class<E> clazz, InputStream stream)`，将输入流解析为资源对象迭代器。
-- 相关：由 6 个格式子模块在同包下实现，被 `ResourceManager.load()` 调用。
+- 相关：由 6 个格式子项目在同包下实现，被 `ResourceManager.load()` 调用。
 
 **PathAdapter**（`path` 子包）
 - 角色：资源路径读取扩展点接口。
@@ -67,6 +67,6 @@
 
 ## 4. 设计决策
 
-- 决策：路径读取（`PathAdapter`）与格式解析（`FormatAdapter`）正交解耦，且 `FormatAdapter` 的 6 种实现分拆为独立子模块共享 `com.jstarcraft.core.resource.format` 包。依据：`ResourceManager` 构造器与 7 个子模块 `pom.xml`。理由：路径与格式可独立组合，格式解析第三方库按需引入。日期：未记录（2026-12-14 扫描确认仍生效）。
+- 决策：路径读取（`PathAdapter`）与格式解析（`FormatAdapter`）正交解耦，且 `FormatAdapter` 的 6 种实现分拆为独立子项目共享 `com.jstarcraft.core.resource.format` 包。依据：`ResourceManager` 构造器与 7 个子项目 `pom.xml`。理由：路径与格式可独立组合，格式解析第三方库按需引入。日期：未记录（2026-12-14 扫描确认仍生效）。
 - 决策：`ResourceManager.load()` 先将流完整反序列化至临时 `LinkedList`，成功后才清空并重建内存主键与索引表，同时以 `ReentrantReadWriteLock` 与 `writeLock.isHeldByCurrentThread()` 保护状态检查。依据：`ResourceManager.java` 注释“防止由于IO异常仓储彻底失效”“保证监控者可以访问”。理由：避免 IO 异常破坏已有数据，并允许写锁内观察者回调读取新数据。日期：未记录（2026-12-14 扫描确认仍生效）。
 - 决策：通过 `Observable`/`Observer` 让 `ResourceMonitor` 在重载时直接反射改写业务 Bean 字段。依据：`ResourceManager.java`、`ResourceMonitor.java`。理由：代码与笔记中未说明。日期：未记录（2026-12-14 扫描确认仍生效）。
